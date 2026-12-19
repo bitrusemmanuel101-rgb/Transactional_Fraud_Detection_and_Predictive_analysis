@@ -91,7 +91,9 @@ The initial exploration used pandas, NumPy, Matplotlib and Seaborn to examine:
 - Average transaction amounts by fraud status.
 - Fraud distribution across transaction types.
 
-The analysis found that the original transaction amount variable was strongly right-skewed, with a skewness of approximately **30.99**. The average transaction amount for fraudulent transactions was substantially higher than that of legitimate transactions.
+The analysis found that the original transaction amount variable was strongly right-skewed. The average transaction amount for fraudulent transactions was substantially higher than that of legitimate transactions.
+
+![transaction_skewness](visualisation/transaction_skewness.PNG)
 
 ### 2. Regression and Statistical Analysis
 
@@ -113,7 +115,6 @@ The log-transformed OLS model was used for a two-way ANOVA to examine:
 - The effect of fraud status on log-transformed transaction amount.
 - The interaction between transaction type and fraud status.
 
-Tukey's HSD was also used to examine differences between groups.
 
 For this statistical analysis, transaction types were restricted to CASH_OUT and TRANSFER because these were the transaction types containing fraudulent observations in the dataset.
 
@@ -213,6 +214,10 @@ The Logistic Regression models achieved high recall but did not satisfy the proj
 
 For the second Logistic Regression version, the notebook reported:
 
+Logistic RegerssionConfusion Matrix
+
+![logistic_regression_matrix](visualisation/logistic_regression.PNG)
+
 - Precision: 1.52%
 - Recall: 92.27%
 - False Positive Rate: 4.30%
@@ -230,6 +235,10 @@ At the default threshold of 0.50, the validation results were:
 The model had strong precision and a low false-positive rate, but recall was below the required 90%.
 
 Reducing the threshold to 0.10 improved recall. The validation results became:
+
+Random Forest Confusion Matrix (threshold 0.10)
+
+![random forest (probalility threshold 0.10)](visualisation/rdf_t1.PNG)
 
 - Precision: 43.63%
 - Recall: 91.11%
@@ -252,7 +261,7 @@ The selected threshold was then evaluated on the held-out test set.
 - **Precision (44.32%):** Of the transactions flagged as potential fraud, approximately 44% were actually fraudulent.
 - **Recall (91.66%):** The model identified approximately 92% of the fraudulent transactions in the test set.
 - **False Positive Rate (0.15%):** Approximately 0.15% of legitimate transactions were incorrectly flagged as potential fraud.
-- **Accuracy (99.84%):** Approximately 99.84% of test predictions were correct. Because the dataset is highly imbalanced, accuracy was not the primary model-selection metric.
+
 
 ---
 
